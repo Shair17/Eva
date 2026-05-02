@@ -1,110 +1,110 @@
 import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { RootStackParamList } from './RootNavigation';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import Ionicons from '@react-native-vector-icons/ionicons';
-import { HomeScreen } from '../screens/HomeScreen';
-import { PostsScreen } from '../screens/PostsScreen';
-import { MapNavigation, MapStackParamList } from './MapNavigation';
-import { NavigatorScreenParams } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'App'>;
+import { MenuTab } from '../screens/Tabs/MenuTab';
+import { MyAccountTab } from '../screens/Tabs/MyAccountTab';
+import { PublicationsTab } from '../screens/Tabs/PublicationsTab';
+import { ProgrammingTab } from '../screens/Tabs/ProgrammingTab';
+import { HomeTab } from '../screens/Tabs/HomeTab';
 
-export type AppStackParamList = {
+export type AppStackParams = {
   HomeTab: undefined;
-  ProgramacionTab: undefined;
-  PublicacionesTab: undefined;
-  MiCuentaTab: undefined;
-  MapTab: NavigatorScreenParams<MapStackParamList>;
+  ProgrammingTab: undefined;
+  PublicationsTab: undefined;
+  MyAccountTab: undefined;
+  MenuTab: undefined;
 };
 
-const AppTabStack = createBottomTabNavigator<AppStackParamList>();
+const AppTab = createBottomTabNavigator<AppStackParams>();
 
-export function AppNavigation({}: Props) {
+export function AppNavigation() {
   return (
-    <AppTabStack.Navigator>
-      <AppTabStack.Screen
+    <AppTab.Navigator>
+      <AppTab.Screen
         name="HomeTab"
-        component={HomeScreen}
+        component={HomeTab}
         options={{
           title: 'Inicio',
-          tabBarIcon({ color, size, focused }) {
+          tabBarIcon(props) {
             return (
               <Ionicons
-                name={focused ? 'home' : 'home-outline'}
-                size={size}
-                color={color}
+                name={props.focused ? 'home' : 'home-outline'}
+                size={props.size}
+                color={props.color}
               />
             );
           },
         }}
       />
-      <AppTabStack.Screen
-        name="ProgramacionTab"
-        component={NewAppScreen}
+
+      <AppTab.Screen
+        name="ProgrammingTab"
+        component={ProgrammingTab}
         options={{
           title: 'Programación',
-          tabBarIcon({ color, size, focused }) {
+          tabBarIcon(props) {
             return (
               <Ionicons
-                name={focused ? 'calendar' : 'calendar-outline'}
-                size={size}
-                color={color}
+                name={props.focused ? 'calendar' : 'calendar-outline'}
+                size={props.size}
+                color={props.color}
               />
             );
           },
         }}
       />
-      <AppTabStack.Screen
-        name="PublicacionesTab"
-        component={PostsScreen}
+
+      <AppTab.Screen
+        name="PublicationsTab"
+        component={PublicationsTab}
         options={{
           title: 'Publicaciones',
-          tabBarIcon({ color, size, focused }) {
+          tabBarIcon(props) {
             return (
               <Ionicons
-                name={focused ? 'chatbubbles' : 'chatbubbles-outline'}
-                size={size}
-                color={color}
+                name={props.focused ? 'chatbubbles' : 'chatbubbles-outline'}
+                size={props.size}
+                color={props.color}
               />
             );
           },
         }}
       />
-      <AppTabStack.Screen
-        name="MiCuentaTab"
-        component={NewAppScreen}
+
+      <AppTab.Screen
+        name="MyAccountTab"
+        component={MyAccountTab}
         options={{
           title: 'Mi cuenta',
-          tabBarIcon({ color, size, focused }) {
+          tabBarIcon(props) {
             return (
               <Ionicons
-                name={focused ? 'person-circle' : 'person-circle-outline'}
-                size={size}
-                color={color}
+                name={props.focused ? 'person-circle' : 'person-circle-outline'}
+                size={props.size}
+                color={props.color}
               />
             );
           },
         }}
       />
-      <AppTabStack.Screen
-        name="MapTab"
-        component={MapNavigation}
+
+      <AppTab.Screen
+        name="MenuTab"
+        component={MenuTab}
         options={{
-          headerShown: false,
-          title: 'Mapa',
-          tabBarIcon({ color, size, focused }) {
+          title: 'Menú',
+          tabBarIcon(props) {
             return (
               <Ionicons
-                name={focused ? 'map' : 'map-outline'}
-                size={size}
-                color={color}
+                name={props.focused ? 'menu' : 'menu-outline'}
+                size={props.size}
+                color={props.color}
               />
             );
           },
         }}
       />
-    </AppTabStack.Navigator>
+    </AppTab.Navigator>
   );
 }

@@ -1,23 +1,23 @@
 import React from 'react';
-import {
-  createNativeStackNavigator,
-  NativeStackScreenProps,
-} from '@react-navigation/native-stack';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { LoginScreen } from '../screens/LoginScreen';
-import { RootStackParamList } from './RootNavigation';
+import { ForgotPasswordScreen } from '../screens/ForgotPasswordScreen';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Auth'>;
-
-export type AuthStackParamList = {
+export type AuthStackParams = {
   LoginScreen: undefined;
+  ForgotPasswordScreen: undefined;
 };
 
-const AuthStack = createNativeStackNavigator<AuthStackParamList>();
+const AuthStack = createNativeStackNavigator<AuthStackParams>();
 
-export function AuthNavigation({}: Props) {
+export function AuthNavigation() {
   return (
     <AuthStack.Navigator>
       <AuthStack.Screen name="LoginScreen" component={LoginScreen} />
+      <AuthStack.Screen
+        name="ForgotPasswordScreen"
+        component={ForgotPasswordScreen}
+      />
     </AuthStack.Navigator>
   );
 }

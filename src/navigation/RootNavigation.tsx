@@ -1,29 +1,26 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { AuthNavigation } from './AuthNavigation';
-import { AppNavigation } from './AppNavigation';
-import { usePermissionListener } from '../hooks/usePermissionListener';
+import { AppNavigation, AppStackParams } from './AppNavigation';
+import { AuthNavigation, AuthStackParams } from './AuthNavigation';
+import { NavigatorScreenParams } from '@react-navigation/native';
 
-export type RootStackParamList = {
-  Auth: undefined;
-  App: undefined;
+export type RootStackParams = {
+  AuthNavigation: NavigatorScreenParams<AuthStackParams>;
+  AppNavigation: NavigatorScreenParams<AppStackParams>;
 };
 
-const RootStack = createNativeStackNavigator<RootStackParamList>();
+const RootStack = createNativeStackNavigator<RootStackParams>();
 
 export function RootNavigation() {
-  usePermissionListener();
-
   return (
-    <RootStack.Navigator initialRouteName="Auth">
+    <RootStack.Navigator>
       <RootStack.Screen
-        name="Auth"
+        name="AuthNavigation"
         component={AuthNavigation}
         options={{ headerShown: false }}
       />
-
       <RootStack.Screen
-        name="App"
+        name="AppNavigation"
         component={AppNavigation}
         options={{ headerShown: false }}
       />

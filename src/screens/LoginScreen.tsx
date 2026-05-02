@@ -1,25 +1,21 @@
-import { Button } from '@react-navigation/elements';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React from 'react';
-import { Text, View, useAnimatedValue } from 'react-native';
-import { AuthStackParamList } from '../navigation/AuthNavigation';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { AuthStackParams } from '../navigation/AuthNavigation';
+import { Button, Text, View } from 'react-native';
 
-type Props = NativeStackScreenProps<AuthStackParamList, 'LoginScreen'>;
+type Props = NativeStackScreenProps<AuthStackParams, 'LoginScreen'>;
 
 export function LoginScreen(props: Props) {
-  const fadeAnim = useAnimatedValue(0);
-
-  const onLogin = () => {
-    props.navigation.replace('App' as any, {
-      screen: 'HomeTab',
-    });
-  };
-
   return (
     <View>
-      <Text>Iniciar sesión</Text>
+      <Text>
+        Aquí codifica la interfaz para tu pantalla de {props.route.name}
+      </Text>
 
-      <Button onPressIn={onLogin}>Ingresar</Button>
+      <Button
+        title="Iniciar sesión"
+        onPress={() => props.navigation.replace('AppNavigation' as any)}
+      />
     </View>
   );
 }
