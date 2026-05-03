@@ -6,6 +6,7 @@ import { NavigatorScreenParams } from '@react-navigation/native';
 import { supabase } from '../lib/supabase';
 import { JwtPayload } from '@supabase/supabase-js';
 import { LoadingScreen } from '../screens/LoadingScreen';
+import { useAuth } from '../providers/AuthProvider';
 
 export type RootStackParams = {
   AuthNavigation: NavigatorScreenParams<AuthStackParams>;
@@ -16,27 +17,12 @@ export type RootStackParams = {
 const RootStack = createNativeStackNavigator<RootStackParams>();
 
 export function RootNavigation() {
-  const [claims, setClaims] = useState<JwtPayload | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const isAuthenticated = !!claims;
-
-  useEffect(() => {
-    setIsLoading(true);
-    supabase.auth.getClaims().then(({ data }) => {
-      setClaims(data?.claims ?? null);
-      setIsLoading(false);
-    });
-    supabase.auth.onAuthStateChange(() => {
-      supabase.auth.getClaims().then(({ data }) => {
-        setClaims(data?.claims ?? null);
-        setIsLoading(false);
-      });
-    });
-  }, []);
+  const auth = useAuth();
+  const isAuthenticated = !!auth.user;
 
   return (
     <RootStack.Navigator>
-      {isLoading ? (
+      {!auth.initialized ? (
         <RootStack.Screen
           name="LoadingScreen"
           component={LoadingScreen}
